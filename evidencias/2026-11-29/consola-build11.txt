@@ -1,0 +1,734 @@
+Started by user admin
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/CompilarClienteJava21
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Tool Install)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Descargar proyecto)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] retry
+[Pipeline] {
+[Pipeline] checkout
+The recommended git tool is: git
+No credentials specified
+ > git rev-parse --resolve-git-dir /var/jenkins_home/workspace/CompilarClienteJava21/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/Marco33100/Ejercicio5Cliente.git # timeout=10
+Using shallow fetch with depth 1
+Fetching upstream changes from https://github.com/Marco33100/Ejercicio5Cliente.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.47.3'
+ > git fetch --no-tags --force --progress --depth=1 -- https://github.com/Marco33100/Ejercicio5Cliente.git +refs/heads/main:refs/remotes/origin/main # timeout=30
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision 5857d67166078d3d383b17c029cce972e36e9c7a (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 5857d67166078d3d383b17c029cce972e36e9c7a # timeout=10
+Commit message: "Merge pull request #5 from Marco33100/ci/semgrep"
+ > git rev-list --no-walk b90b5106055bbd9f18c61fd02cfe17f1b43ec157 # timeout=10
+[Pipeline] }
+[Pipeline] // retry
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Ver Directorio)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ pwd
+/var/jenkins_home/workspace/CompilarClienteJava21
+[Pipeline] sh
++ ls -la
+total 96
+drwxr-xr-x  9 jenkins jenkins  4096 Nov 21 23:45 .
+drwxr-xr-x 10 jenkins jenkins  4096 Nov  6 18:48 ..
+-rw-r--r--  1 jenkins jenkins    37 Nov 21 23:05 .dockerignore
+drwxr-xr-x  8 jenkins jenkins  4096 Nov 21 23:45 .git
+-rw-r--r--  1 jenkins jenkins    40 Oct 21 05:33 .gitattributes
+drwxr-xr-x  3 jenkins jenkins  4096 Nov  6 18:40 .github
+-rw-r--r--  1 jenkins jenkins   127 Oct 21 05:33 .gitignore
+drwxr-xr-x  3 jenkins jenkins  4096 Oct 21 05:33 .mvn
+-rw-r--r--  1 jenkins jenkins   347 Nov 21 23:05 Dockerfile
+-rw-r--r--  1 jenkins jenkins  1094 Oct 21 05:33 HELP.md
+-rw-r--r--  1 jenkins jenkins  4609 Nov 21 23:45 Jenkinsfile
+-rw-r--r--  1 jenkins jenkins  7121 Nov 21 23:05 README.md
+drwxr-xr-x  2 jenkins jenkins  4096 Nov 21 23:45 docs
+drwxr-xr-x  3 jenkins jenkins  4096 Nov  6 18:40 evidencias
+-rwxr-xr-x  1 jenkins jenkins 11290 Oct 21 05:33 mvnw
+-rw-r--r--  1 jenkins jenkins  7797 Oct 21 05:33 mvnw.cmd
+-rw-r--r--  1 jenkins jenkins  2644 Nov 21 23:05 pom.xml
+drwxr-xr-x  4 jenkins jenkins  4096 Oct 21 05:33 src
+drwxr-xr-x 11 jenkins jenkins  4096 Nov 21 23:13 target
+[Pipeline] sh
++ cat pom.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.2.5</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.mx.cbtis</groupId>
+	<artifactId>Ejercicio5Cliente</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>Ejercicio5Cliente</name>
+	<description>Interfaz del Gestor de Proyectos</description>
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-thymeleaf</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<!-- Observabilidad: endpoints de salud y metricas en formato Prometheus -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.micrometer</groupId>
+			<artifactId>micrometer-registry-prometheus</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+		<dependency>
+		    <groupId>org.webjars</groupId>
+		    <artifactId>bootstrap</artifactId>
+		    <version>5.3.3</version>
+		</dependency>
+
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.5.4</version>
+			</plugin>
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>0.8.15</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+					<execution>
+						<id>generate-coverage-report</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.sonarsource.scanner.maven</groupId>
+				<artifactId>sonar-maven-plugin</artifactId>
+				<version>5.5.0.6356</version>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verificar Java y Maven)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] sh
++ java -version
+openjdk version "21.0.12.1" 2026-08-18 LTS
+OpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode)
+[Pipeline] sh
++ javac -version
+javac 21.0.12.1
+[Pipeline] sh
++ mvn -version
+Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)
+Maven home: /var/jenkins_home/tools/hudson.tasks.Maven_MavenInstallation/Maven3
+Java version: 21.0.12.1, vendor: Eclipse Adoptium, runtime: /opt/java/openjdk
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.6.87.2-microsoft-standard-wsl2", arch: "amd64", family: "unix"
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build & Test)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/CompilarClienteJava21
+[Pipeline] {
+[Pipeline] sh
++ mvn --batch-mode --no-transfer-progress clean verify -Dsurefire.useFile=false
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.mx.cbtis:Ejercicio5Cliente >-------------------
+[INFO] Building Ejercicio5Cliente 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ Ejercicio5Cliente ---
+[INFO] Deleting /var/jenkins_home/workspace/CompilarClienteJava21/target
+[INFO] 
+[INFO] --- jacoco:0.8.15:prepare-agent (default) @ Ejercicio5Cliente ---
+[INFO] argLine set to -javaagent:/var/jenkins_home/.m2/repository/org/jacoco/org.jacoco.agent/0.8.15/org.jacoco.agent-0.8.15-runtime.jar=destfile=/var/jenkins_home/workspace/CompilarClienteJava21/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ Ejercicio5Cliente ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 151 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ Ejercicio5Cliente ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 7 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ Ejercicio5Cliente ---
+[INFO] skip non existing resourceDirectory /var/jenkins_home/workspace/CompilarClienteJava21/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ Ejercicio5Cliente ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 4 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ Ejercicio5Cliente ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.mx.cbtis.bromitas.Ejercicio5ClienteApplicationTests
+23:45:29.880 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.mx.cbtis.bromitas.Ejercicio5ClienteApplicationTests]: Ejercicio5ClienteApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:45:30.101 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.mx.cbtis.Ejercicio5ClienteApplication for test class com.mx.cbtis.bromitas.Ejercicio5ClienteApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-11-21T23:45:30.733Z  INFO 1760 --- [Ejercicio5Cliente] [           main] .m.c.b.Ejercicio5ClienteApplicationTests : Starting Ejercicio5ClienteApplicationTests using Java 21.0.12.1 with PID 1760 (started by jenkins in /var/jenkins_home/workspace/CompilarClienteJava21)
+2026-11-21T23:45:30.735Z  INFO 1760 --- [Ejercicio5Cliente] [           main] .m.c.b.Ejercicio5ClienteApplicationTests : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T23:45:32.907Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint(s) beneath base path '/actuator'
+2026-11-21T23:45:32.989Z  INFO 1760 --- [Ejercicio5Cliente] [           main] .m.c.b.Ejercicio5ClienteApplicationTests : Started Ejercicio5ClienteApplicationTests in 2.606 seconds (process running for 4.634)
+WARNING: A Java agent has been loaded dynamically (/var/jenkins_home/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.13/byte-buddy-agent-1.14.13.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.726 s -- in com.mx.cbtis.bromitas.Ejercicio5ClienteApplicationTests
+[INFO] Running com.mx.cbtis.controller.GestorControllerTest
+2026-11-21T23:45:34.295Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.296Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.299Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-21T23:45:34.582Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.582Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.582Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.657Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.657Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.658Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.680Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.680Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.681Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.686Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login proxy request received
+2026-11-21T23:45:34.691Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login API responded with status 200 OK
+2026-11-21T23:45:34.706Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.706Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.706Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.713Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login proxy request received
+2026-11-21T23:45:34.719Z ERROR 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login API call failed (InternalServerError)
+2026-11-21T23:45:34.734Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.735Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.735Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.758Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.759Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.759Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.802Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.802Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.803Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.819Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.819Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.819Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.834Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.834Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.834Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.848Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.848Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.848Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.859Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.860Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.860Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.872Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.872Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.872Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.876Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login proxy request received
+2026-11-21T23:45:34.881Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login API responded with status 200 OK
+2026-11-21T23:45:34.894Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.894Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.894Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.922Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.922Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.922Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.936Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.937Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.937Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.953Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.953Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.953Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.969Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.969Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.969Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+El id del proyecto es: 12
+2026-11-21T23:45:34.982Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:34.982Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:34.983Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+El id d de la tarea es: 23
+2026-11-21T23:45:35.000Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:35.001Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:35.001Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:35.006Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:35.006Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:35.006Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:35.009Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login proxy request received
+2026-11-21T23:45:35.012Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login API responded with status 200 OK
+2026-11-21T23:45:35.022Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:35.022Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:35.023Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-21T23:45:35.041Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:35.042Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:35.042Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:35.062Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:35.062Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:35.063Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-21T23:45:35.077Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:35.078Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:35.078Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:35.094Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:35.095Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:35.095Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:35.108Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:35.108Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:35.108Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:35.125Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:35.126Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:35.126Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:35.141Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:35.141Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:35.142Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:35.151Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:35.151Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:35.151Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:35.160Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-11-21T23:45:35.160Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-21T23:45:35.161Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.907 s -- in com.mx.cbtis.controller.GestorControllerTest
+[INFO] Running com.mx.cbtis.Ejercicio5ClienteMainTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-11-21T23:45:35.206Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.Ejercicio5ClienteApplication  : Starting Ejercicio5ClienteApplication using Java 21.0.12.1 with PID 1760 (started by jenkins in /var/jenkins_home/workspace/CompilarClienteJava21)
+2026-11-21T23:45:35.206Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.Ejercicio5ClienteApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-11-21T23:45:35.493Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.Ejercicio5ClienteApplication  : Started Ejercicio5ClienteApplication in 0.325 seconds (process running for 7.138)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.334 s -- in com.mx.cbtis.Ejercicio5ClienteMainTest
+[INFO] Running com.mx.cbtis.modelo.ContratoModelosJsonTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in com.mx.cbtis.modelo.ContratoModelosJsonTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 37, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ Ejercicio5Cliente ---
+[INFO] Building jar: /var/jenkins_home/workspace/CompilarClienteJava21/target/Ejercicio5Cliente-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.2.5:repackage (repackage) @ Ejercicio5Cliente ---
+[INFO] Replacing main artifact /var/jenkins_home/workspace/CompilarClienteJava21/target/Ejercicio5Cliente-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /var/jenkins_home/workspace/CompilarClienteJava21/target/Ejercicio5Cliente-0.0.1-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.15:report (generate-coverage-report) @ Ejercicio5Cliente ---
+[INFO] Loading execution data file /var/jenkins_home/workspace/CompilarClienteJava21/target/jacoco.exec
+[INFO] Analyzed bundle 'Ejercicio5Cliente' with 7 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.409 s
+[INFO] Finished at: 2026-11-21T23:45:38Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Publicar cobertura)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] recordCoverage
+[Coverage] Recording coverage results
+[Coverage] Creating parser for JaCoCo Coverage Reports
+[Coverage] Searching for all files in '/var/jenkins_home/workspace/CompilarClienteJava21' that match the pattern 'target/site/jacoco/jacoco.xml'
+[Coverage] Traversing of symbolic links: enabled
+[Coverage] -> found 1 file
+[Coverage] Successfully parsed file '/var/jenkins_home/workspace/CompilarClienteJava21/target/site/jacoco/jacoco.xml'
+[Coverage] Module Coverage: 100.00% (1/1)
+[Coverage] Package Coverage: 100.00% (3/3)
+[Coverage] File Coverage: 100.00% (7/7)
+[Coverage] Class Coverage: 100.00% (7/7)
+[Coverage] Method Coverage: 100.00% (99/99)
+[Coverage] Line Coverage: 100.00% (267/267)
+[Coverage] Branch Coverage: 100.00% (2/2)
+[Coverage] Instruction Coverage: 100.00% (925/925)
+[Coverage] Lines of Code: 267
+[Coverage] Cyclomatic Complexity: 100
+[Coverage] Successfully processed file 'target/site/jacoco/jacoco.xml'
+[Coverage] Resolving source code files...
+[Coverage] Searching for source code files in '/var/jenkins_home/workspace/CompilarClienteJava21/src/main/java'
+[Coverage] -> resolved absolute paths for all 7 source files
+[Coverage] Making paths of 7 source code files relative to workspace root...
+[Checks API] No suitable checks publisher found.
+[Coverage] Obtaining result action of reference build
+[Coverage] Reference build recorder is not configured
+[Coverage] -> Found no reference build
+[Coverage] No quality gates have been set - skipping
+[Coverage] Executing source code painting...
+[Coverage] Painting 7 source files on agent
+[Coverage] -> finished painting successfully
+[Coverage] -> zipping sources from folder '/var/jenkins_home/workspace/CompilarClienteJava21/coverage-sources-.tmp2413192866292420743/coverage' as '/var/jenkins_home/workspace/CompilarClienteJava21/coverage-sources-coverage.zip'
+[Coverage] -> deleted temporary source folder '/var/jenkins_home/workspace/CompilarClienteJava21/coverage-sources-.tmp2413192866292420743'
+[Coverage] Copying painted sources from agent to build folder
+[Coverage] -> extracting...
+[Coverage] -> done
+[Coverage] Deleting source code files of build #10
+[Coverage] Finished coverage processing - adding the action to the build...
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (SonarQube Analysis)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withSonarQubeEnv
+Injecting SonarQube environment variables using the configuration: SonarServer
+[Pipeline] {
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/CompilarClienteJava21
+[Pipeline] {
+[Pipeline] sh
++ set +x
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< com.mx.cbtis:Ejercicio5Cliente >-------------------
+[INFO] Building Ejercicio5Cliente 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- sonar:5.5.0.6356:sonar (default-cli) @ Ejercicio5Cliente ---
+[INFO] Java 21.0.12.1 Eclipse Adoptium (64-bit)
+[INFO] Linux 6.6.87.2-microsoft-standard-WSL2 (amd64)
+[WARNING] Both 'sonar.login' and 'sonar.token' (or the 'SONAR_TOKEN' env variable) are set, but only the latter will be used.
+[INFO] Communicating with SonarQube Community Build 26.10.0.133078
+[WARNING] Use of 'sonar.login' property has been deprecated in favor of 'sonar.token' (or the env variable alternative 'SONAR_TOKEN'). Please use the latter when passing a token.
+[INFO] JRE provisioning: os[linux], arch[x86_64]
+[INFO] Starting SonarScanner Engine...
+[INFO] Java 21.0.12.1 Eclipse Adoptium (64-bit)
+[WARNING] Ignoring property 'sonar.host.url' from env variable 'SONARQUBE_SCANNER_PARAMS' because it is already defined
+[INFO] Load global settings
+[INFO] Load global settings (done) | time=174ms
+[INFO] Server id: 147B411E-AaFgm1_QCDnMWVkrHk0P
+[INFO] Loading required plugins
+[INFO] Load plugins index
+[INFO] Load plugins index (done) | time=34ms
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=15ms
+[INFO] Load project settings for component key: 'Ejercicio5Cliente'
+[INFO] Load project settings for component key: 'Ejercicio5Cliente' (done) | time=29ms
+[INFO] Process project properties
+[INFO] Process project properties (done) | time=17ms
+[INFO] Project key: Ejercicio5Cliente
+[INFO] Base dir: /var/jenkins_home/workspace/CompilarClienteJava21
+[INFO] Working dir: /var/jenkins_home/workspace/CompilarClienteJava21/target/sonar
+[INFO] Load quality profiles
+[INFO] Load quality profiles (done) | time=70ms
+[INFO] Auto-configuring with CI 'Jenkins'
+[INFO] Load active rules
+[INFO] Load active rules (done) | time=232ms
+[INFO] Load analysis cache
+[INFO] Load analysis cache (548 bytes) | time=21ms
+[WARNING] The property 'sonar.login' is deprecated and will be removed in the future. Please use the 'sonar.token' property instead when passing a token.
+[INFO] Preprocessing files...
+[INFO] 2 languages detected in 16 preprocessed files (done) | time=89ms
+[INFO] 0 files ignored because of inclusion/exclusion patterns
+[INFO] 0 files ignored because of scm ignore settings
+[INFO] Loading plugins for detected languages
+[INFO] Load/download plugins
+[INFO] Load/download plugins (done) | time=11ms
+[INFO] Load project repositories
+[INFO] Load project repositories (done) | time=122ms
+[INFO] Indexing files...
+[INFO] Project configuration:
+[INFO]   Excluded sources: target/**, **/target/**
+[INFO] 16 files indexed (done) | time=18ms
+[INFO] Quality profile for java: Sonar way core
+[INFO] Quality profile for xml: Sonar way core
+[INFO] ------------- Run sensors on module Ejercicio5Cliente
+[INFO] Load metrics repository
+[INFO] Load metrics repository (done) | time=35ms
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac]
+[INFO] Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=2ms
+[INFO] Sensor JavaSensor [java]
+[INFO] Configured Java source version (sonar.java.source): 21, preview features enabled (sonar.java.enablePreview): false
+[INFO] Server-side caching is enabled. The Java analyzer will not try to leverage data from a previous analysis.
+[INFO] Using ECJ batch to parse 7 Main java source files with batch size 154 KB.
+[INFO] Starting batch processing.
+[INFO] The Java analyzer cannot skip unchanged files in this context. A full analysis is performed for all files.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 7 files.
+[INFO] Using ECJ batch to parse 4 Test java source files with batch size 154 KB.
+[INFO] Starting batch processing.
+[INFO] 100% analyzed
+[INFO] Batch processing: Done.
+[INFO] Did not optimize analysis for any files, performed a full analysis for all 4 files.
+[INFO] No "Generated" source files to scan.
+[INFO] Sensor JavaSensor [java] (done) | time=2026ms
+[INFO] Sensor JaCoCo XML Report Importer [jacoco]
+[INFO] Importing 1 report(s). Turn your logs in debug mode in order to see the exhaustive list.
+[INFO] Sensor JaCoCo XML Report Importer [jacoco] (done) | time=38ms
+[INFO] Sensor IaC hadolint report Sensor [iac]
+[INFO] Sensor IaC hadolint report Sensor [iac] (done) | time=0ms
+[INFO] Sensor Java Config Sensor [iac]
+[INFO] There are no files to be analyzed for the Java language
+[INFO] Sensor Java Config Sensor [iac] (done) | time=0ms
+[INFO] Sensor IaC Docker Sensor [iac]
+[INFO] There are no files to be analyzed for the Docker language
+[INFO] Sensor IaC Docker Sensor [iac] (done) | time=4ms
+[INFO] Sensor SurefireSensor [java]
+[INFO] parsing [/var/jenkins_home/workspace/CompilarClienteJava21/target/surefire-reports]
+[INFO] Sensor SurefireSensor [java] (done) | time=50ms
+[INFO] Sensor XML Sensor [xml]
+[INFO] 1 source file to be analyzed
+[INFO] 1/1 source file has been analyzed
+[INFO] Sensor XML Sensor [xml] (done) | time=126ms
+[INFO] Sensor TextAndSecretsSensor [text]
+[INFO] Available processors: 12
+[INFO] Using 12 threads for analysis.
+[INFO] Start fetching files for the text and secrets analysis
+[INFO] Using Git CLI to retrieve dirty files
+[INFO] Retrieving language associated files and files included via "sonar.text.inclusions" that are tracked by git
+[INFO] Starting the text and secrets analysis
+[INFO] 12 source files to be analyzed for the text and secrets analysis
+[INFO] 12/12 source files have been analyzed for the text and secrets analysis
+[INFO] Sensor TextAndSecretsSensor [text] (done) | time=448ms
+[INFO] ------------- Run sensors on project
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco]
+[INFO] Sensor JaCoCo Aggregate XML Report Importer [jacoco] (done) | time=0ms
+[INFO] Sensor IaC Project Sensor [iac]
+[INFO] Sensor IaC Project Sensor [iac] (done) | time=1ms
+[INFO] Sensor JavaProjectSensor [java]
+[INFO] Sensor JavaProjectSensor [java] (done) | time=2ms
+[INFO] Sensor Zero Coverage Sensor
+[INFO] Sensor Zero Coverage Sensor (done) | time=0ms
+[INFO] Sensor Java CPD Block Indexer
+[INFO] Sensor Java CPD Block Indexer (done) | time=26ms
+[INFO] ------------- Gather SCA dependencies on project
+[INFO] Dependency analysis skipped
+[INFO] SCM Publisher SCM provider for this project is: git
+[INFO] SCM Publisher 12 source files to be analyzed
+[WARNING] Shallow clone detected, no blame information will be provided. You can convert to non-shallow with 'git fetch --unshallow'.
+[INFO] SCM Publisher 0/12 source files have been analyzed (done) | time=4ms
+[WARNING] Missing blame information for the following files:
+[WARNING]   * src/test/java/com/mx/cbtis/controller/GestorControllerTest.java
+[WARNING]   * src/test/java/com/mx/cbtis/Ejercicio5ClienteMainTest.java
+[WARNING]   * src/test/java/com/mx/cbtis/bromitas/Ejercicio5ClienteApplicationTests.java
+[WARNING]   * src/main/java/com/mx/cbtis/modelo/Proyectos.java
+[WARNING]   * src/main/java/com/mx/cbtis/modelo/Comentarios.java
+[WARNING]   * pom.xml
+[WARNING]   * src/main/java/com/mx/cbtis/Ejercicio5ClienteApplication.java
+[WARNING]   * src/main/java/com/mx/cbtis/modelo/Tareas.java
+[WARNING]   * src/main/java/com/mx/cbtis/modelo/Usuario.java
+[WARNING]   * src/main/java/com/mx/cbtis/controller/GestorController.java
+[WARNING]   * src/test/java/com/mx/cbtis/modelo/ContratoModelosJsonTest.java
+[WARNING]   * src/main/java/com/mx/cbtis/modelo/Asignaciones.java
+[WARNING] This may lead to missing/broken features in SonarQube
+[INFO] CPD Executor 1 file had no CPD blocks
+[INFO] CPD Executor Calculating CPD for 6 files
+[INFO] CPD Executor CPD calculation finished (done) | time=10ms
+[INFO] SCM revision ID '5857d67166078d3d383b17c029cce972e36e9c7a'
+[INFO] Analysis report generated in 96ms, dir size=236.2 kB
+[INFO] Analysis report compressed in 29ms, zip size=54.3 kB
+[INFO] Analysis report uploaded in 88ms
+[INFO] ANALYSIS SUCCESSFUL, you can find the results at: http://host.docker.internal:9000/dashboard?id=Ejercicio5Cliente
+[INFO] Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO] More about the report processing at http://host.docker.internal:9000/api/ce/task?id=c4facc42-82aa-46e2-98d4-dfc3761a1b11
+[INFO] Analysis total time: 9.081 s
+[INFO] SonarScanner Engine completed successfully
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.839 s
+[INFO] Finished at: 2026-11-21T23:45:54Z
+[INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // withSonarQubeEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Security Scan (SAST) - Semgrep)
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] tool
+[Pipeline] envVarsForTool
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] dir
+Running in /var/jenkins_home/workspace/CompilarClienteJava21
+[Pipeline] {
+[Pipeline] sh
++ mkdir -p reportes
++ rm -f reportes/semgrep.json
++ /var/jenkins_home/tools/semgrep-1.181.0/bin/semgrep scan --config=auto --json --output=reportes/semgrep.json --exclude=target --exclude=evidencias --exclude=*.min.js --exclude=*.min.css --exclude=bootstrap* .
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 42 files tracked by git with 1074 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>      61      42          Community    1074                                                                
+  html              1       8                                                                                           
+  java            118       7                                                                                           
+  js              153       5                                                                                           
+  dockerfile        6       1                                                                                           
+  bash              4       1                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 341
+ • Targets scanned: 42
+ • Parsed lines: ~99.9%
+ • Scan skipped: 
+   ◦ Matching --exclude patterns: 89
+   ◦ Files larger than  files 1.0 MB: 3
+   ◦ Files matching .semgrepignore patterns: 9
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 341 rules on 42 files: 0 findings.
+(need more rules? `semgrep login` for additional free Semgrep Registry rules)
+
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+If Semgrep missed a finding, please send us feedback to let us know!
+See https://semgrep.dev/docs/reporting-false-negatives/
+[Pipeline] }
+[Pipeline] // dir
+Post stage
+[Pipeline] archiveArtifacts
+Archiving artifacts
+Recording fingerprints
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] script
+[Pipeline] {
+[Pipeline] fileExists
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

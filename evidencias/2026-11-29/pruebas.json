@@ -1,0 +1,35 @@
+{
+  "trabajo": "CompilarClienteJava21",
+  "ejecucion": 11,
+  "total": {
+    "pruebas": 37,
+    "fallidas": 0,
+    "omitidas": 0
+  },
+  "suites": [
+    {
+      "suite": "com.mx.cbtis.Ejercicio5ClienteMainTest",
+      "pruebas": 1,
+      "fallidas": 0,
+      "omitidas": 0
+    },
+    {
+      "suite": "com.mx.cbtis.bromitas.Ejercicio5ClienteApplicationTests",
+      "pruebas": 1,
+      "fallidas": 0,
+      "omitidas": 0
+    },
+    {
+      "suite": "com.mx.cbtis.controller.GestorControllerTest",
+      "pruebas": 30,
+      "fallidas": 0,
+      "omitidas": 0
+    },
+    {
+      "suite": "com.mx.cbtis.modelo.ContratoModelosJsonTest",
+      "pruebas": 5,
+      "fallidas": 0,
+      "omitidas": 0
+    }
+  ]
+}

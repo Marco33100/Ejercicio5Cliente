@@ -1,0 +1,719 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<result plugin="junit@1442.vb_b_a_467df2767">
+  <suites>
+    <suite>
+      <file>/var/jenkins_home/workspace/CompilarClienteJava21/target/surefire-reports/TEST-com.mx.cbtis.Ejercicio5ClienteMainTest.xml</file>
+      <name>com.mx.cbtis.Ejercicio5ClienteMainTest</name>
+      <duration>0.334</duration>
+      <startTime>-1</startTime>
+      <properties/>
+      <time>0.334</time>
+      <nodeId>140</nodeId>
+      <enclosingBlocks>
+        <string>136</string>
+      </enclosingBlocks>
+      <enclosingBlockNames>
+        <string>Declarative: Post Actions</string>
+      </enclosingBlockNames>
+      <cases>
+        <case>
+          <duration>0.333</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.Ejercicio5ClienteMainTest</className>
+          <testName>mainArrancaElClienteConSusControladoresYSePuedeCerrar</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>
+  .   ____          _            __ _ _
+ /\\ / ___&apos;_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | &apos;_ | &apos;_| | &apos;_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  &apos;  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-11-21T23:45:35.206Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.Ejercicio5ClienteApplication  : Starting Ejercicio5ClienteApplication using Java 21.0.12.1 with PID 1760 (started by jenkins in /var/jenkins_home/workspace/CompilarClienteJava21)
+2026-11-21T23:45:35.206Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.Ejercicio5ClienteApplication  : No active profile set, falling back to 1 default profile: &quot;default&quot;
+2026-11-21T23:45:35.493Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.Ejercicio5ClienteApplication  : Started Ejercicio5ClienteApplication in 0.325 seconds (process running for 7.138)
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+      </cases>
+    </suite>
+    <suite>
+      <file>/var/jenkins_home/workspace/CompilarClienteJava21/target/surefire-reports/TEST-com.mx.cbtis.bromitas.Ejercicio5ClienteApplicationTests.xml</file>
+      <name>com.mx.cbtis.bromitas.Ejercicio5ClienteApplicationTests</name>
+      <duration>4.726</duration>
+      <startTime>-1</startTime>
+      <properties/>
+      <time>4.726</time>
+      <nodeId>140</nodeId>
+      <enclosingBlocks>
+        <string>136</string>
+      </enclosingBlocks>
+      <enclosingBlockNames>
+        <string>Declarative: Post Actions</string>
+      </enclosingBlockNames>
+      <cases>
+        <case>
+          <duration>1.106</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.bromitas.Ejercicio5ClienteApplicationTests</className>
+          <testName>contextLoads</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>23:45:29.880 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.mx.cbtis.bromitas.Ejercicio5ClienteApplicationTests]: Ejercicio5ClienteApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:45:30.101 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.mx.cbti
+...[truncated 740 chars]...
+ main] .m.c.b.Ejercicio5ClienteApplicationTests : No active profile set, falling back to 1 default profile: &quot;default&quot;
+2026-11-21T23:45:32.907Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint(s) beneath base path &apos;/actuator&apos;
+2026-11-21T23:45:32.989Z  INFO 1760 --- [Ejercicio5Cliente] [           main] .m.c.b.Ejercicio5ClienteApplicationTests : Started Ejercicio5ClienteApplicationTests in 2.606 seconds (process running for 4.634)
+</stdout>
+          <stderr>WARNING: A Java agent has been loaded dynamically (/var/jenkins_home/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.13/byte-buddy-agent-1.14.13.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+</stderr>
+          <failedSince>0</failedSince>
+        </case>
+      </cases>
+    </suite>
+    <suite>
+      <file>/var/jenkins_home/workspace/CompilarClienteJava21/target/surefire-reports/TEST-com.mx.cbtis.controller.GestorControllerTest.xml</file>
+      <name>com.mx.cbtis.controller.GestorControllerTest</name>
+      <duration>0.907</duration>
+      <startTime>-1</startTime>
+      <properties/>
+      <time>0.907</time>
+      <nodeId>140</nodeId>
+      <enclosingBlocks>
+        <string>136</string>
+      </enclosingBlocks>
+      <enclosingBlockNames>
+        <string>Declarative: Post Actions</string>
+      </enclosingBlockNames>
+      <cases>
+        <case>
+          <duration>0.295</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>consultaSinRegistrosDevuelveUnaListaVacia</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.295Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.296Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.299Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.065</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>accionesDeTareaDevuelvenLaConfirmacionDeLaApi(String)[1]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.582Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.582Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.582Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.027</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>accionesDeTareaDevuelvenLaConfirmacionDeLaApi(String)[2]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.657Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.657Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.658Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.027</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>loginGeneraSuRespuestaSinReenviarCabecerasDeTransporteDeLaApi</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.680Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.680Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.681Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.686Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login proxy request received
+2026-11-21T23:45:34.691Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login API responded with status 200 OK
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.023</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>errorDeLaApiEnElLoginSePropagaSinFingirUnInicioDeSesion</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.706Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.706Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.706Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.713Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login proxy request received
+2026-11-21T23:45:34.719Z ERROR 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login API call failed (InternalServerError)
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.021</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>editarBuscaEnLaApiElIdentificadorSolicitado(String, String, String)[1]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.734Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.735Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.735Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.02</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>editarBuscaEnLaApiElIdentificadorSolicitado(String, String, String)[2]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.758Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.759Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.759Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.015</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>paginasPublicasSeleccionanUnaPlantillaExistente(String, String)[1]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.802Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.802Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.803Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.01</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>paginasPublicasSeleccionanUnaPlantillaExistente(String, String)[2]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.819Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.819Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.819Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.013</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>paginasPublicasSeleccionanUnaPlantillaExistente(String, String)[3]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.834Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.834Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.834Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.012</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>paginasPublicasSeleccionanUnaPlantillaExistente(String, String)[4]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.848Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.848Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.848Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.011</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>errorDelBackendNoSePresentaComoUnaConsultaExitosa</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.859Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.860Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.860Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.019</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>loginEnviaLasCredencialesYDevuelveElPerfilRecibido</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.872Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.872Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.872Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:34.876Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login proxy request received
+2026-11-21T23:45:34.881Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login API responded with status 200 OK
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.026</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>guardarFormularioEnviaSusDatosYRedirige(String, String, String, String)[1]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.894Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.894Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.894Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.014</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>guardarFormularioEnviaSusDatosYRedirige(String, String, String, String)[2]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.922Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.922Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.922Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.015</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>guardarFormularioEnviaSusDatosYRedirige(String, String, String, String)[3]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.936Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.937Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.937Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.014</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>guardarComentarioEnviaSuContenidoYSeleccionaLaVistaProyecto</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.953Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.953Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.953Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.012</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>eliminarEnviaDeleteConElRegistroCorrecto(String, String, String, String)[1]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.969Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.969Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.969Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+El id del proyecto es: 12
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.011</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>eliminarEnviaDeleteConElRegistroCorrecto(String, String, String, String)[2]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:34.982Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:34.982Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:34.983Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+El id d de la tarea es: 23
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.025</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>urlDeApiConBarraFinalNoDuplicaLaBarra</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:35.000Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:35.001Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:35.001Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:35.006Z  INFO 1760
+...[truncated 240 chars]...
+rServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:35.006Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-21T23:45:35.009Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login proxy request received
+2026-11-21T23:45:35.012Z  INFO 1760 --- [Ejercicio5Cliente] [           main] c.mx.cbtis.controller.GestorController   : Login API responded with status 200 OK
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.02</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>proyectoPreparaFormularioYUsuariosDisponibles</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:35.022Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:35.022Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:35.023Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.015</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>consultasDevuelvenLosRegistrosDeLaApi(String, String, String, String)[1]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:35.041Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:35.042Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:35.042Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.018</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>consultasDevuelvenLosRegistrosDeLaApi(String, String, String, String)[2]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:35.062Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:35.062Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:35.063Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.014</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>consultasDevuelvenLosRegistrosDeLaApi(String, String, String, String)[3]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:35.077Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:35.078Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:35.078Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.012</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>consultasDevuelvenLosRegistrosDeLaApi(String, String, String, String)[4]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:35.094Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:35.095Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:35.095Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.016</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>consultasDevuelvenLosRegistrosDeLaApi(String, String, String, String)[5]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:35.108Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:35.108Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:35.108Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.015</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>consultasDevuelvenLosRegistrosDeLaApi(String, String, String, String)[6]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:35.125Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:35.126Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:35.126Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.006</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>formulariosPreparanElModeloDeLaVista(String, String, String)[1]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:35.141Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:35.141Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:35.142Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.007</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>formulariosPreparanElModeloDeLaVista(String, String, String)[2]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:35.151Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:35.151Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:35.151Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.008</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.controller.GestorControllerTest</className>
+          <testName>formulariosPreparanElModeloDeLaVista(String, String, String)[3]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <stdout>2026-11-21T23:45:35.160Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet &apos;&apos;
+2026-11-21T23:45:35.160Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet &apos;&apos;
+2026-11-21T23:45:35.161Z  INFO 1760 --- [Ejercicio5Cliente] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+</stdout>
+          <failedSince>0</failedSince>
+        </case>
+      </cases>
+    </suite>
+    <suite>
+      <file>/var/jenkins_home/workspace/CompilarClienteJava21/target/surefire-reports/TEST-com.mx.cbtis.modelo.ContratoModelosJsonTest.xml</file>
+      <name>com.mx.cbtis.modelo.ContratoModelosJsonTest</name>
+      <duration>0.032</duration>
+      <startTime>-1</startTime>
+      <properties/>
+      <time>0.032</time>
+      <nodeId>140</nodeId>
+      <enclosingBlocks>
+        <string>136</string>
+      </enclosingBlocks>
+      <enclosingBlockNames>
+        <string>Declarative: Post Actions</string>
+      </enclosingBlockNames>
+      <cases>
+        <case>
+          <duration>0.01</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.modelo.ContratoModelosJsonTest</className>
+          <testName>contratoJsonConservaLosNombresTiposYDatosEnAmbasDirecciones(Object, String)[1]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.004</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.modelo.ContratoModelosJsonTest</className>
+          <testName>contratoJsonConservaLosNombresTiposYDatosEnAmbasDirecciones(Object, String)[2]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.004</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.modelo.ContratoModelosJsonTest</className>
+          <testName>contratoJsonConservaLosNombresTiposYDatosEnAmbasDirecciones(Object, String)[3]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.modelo.ContratoModelosJsonTest</className>
+          <testName>contratoJsonConservaLosNombresTiposYDatosEnAmbasDirecciones(Object, String)[4]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+        <case>
+          <duration>0.003</duration>
+          <startTime>-1</startTime>
+          <className>com.mx.cbtis.modelo.ContratoModelosJsonTest</className>
+          <testName>contratoJsonConservaLosNombresTiposYDatosEnAmbasDirecciones(Object, String)[5]</testName>
+          <isProperFailure>false</isProperFailure>
+          <skipped>false</skipped>
+          <keepTestNames>false</keepTestNames>
+          <properties/>
+          <flakyFailures/>
+          <rerunFailures/>
+          <failedSince>0</failedSince>
+        </case>
+      </cases>
+    </suite>
+  </suites>
+  <duration>5.999</duration>
+  <skipOldReports>false</skipOldReports>
+  <startTime>-1</startTime>
+  <stdioRetention>NONE</stdioRetention>
+  <keepTestNames>false</keepTestNames>
+  <keepProperties>false</keepProperties>
+</result>

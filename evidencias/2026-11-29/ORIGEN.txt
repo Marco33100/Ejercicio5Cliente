@@ -1,0 +1,10 @@
+Evidencias de Jenkins, trabajo CompilarClienteJava21. Exportadas el 29/11/2026.
+
+Ejecucion #11 (21/11/2026): SUCCESS, commit 5857d67166078d3d383b17c029cce972e36e9c7a.
+37 pruebas, 0 fallidas, 0 omitidas. Cobertura: 267/267 lineas, 2/2 ramas, 99/99 metodos.
+
+consola-build11.txt   Consola de Jenkins (se quitaron las anotaciones ocultas de formato).
+junit-build11.xml     Resultado JUnit guardado por Jenkins.
+pruebas.json          Resumen por suite generado a partir de junit-build11.xml.
+jacoco/               Reporte JaCoCo del espacio de trabajo (HTML, XML y CSV).
+semgrep-build11.json  Semgrep de la ejecucion #11.

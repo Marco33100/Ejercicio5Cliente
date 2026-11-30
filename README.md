@@ -37,7 +37,7 @@ Para desplegar una nueva versión: haz merge a `main` y ejecuta `.\iac.ps1 deplo
 
 ## Pruebas y cobertura
 
-Resultado conservado de Jenkins **CompilarClienteJava21 #7**, verificado el **28 de octubre de 2026**: **SUCCESS**. 34 pruebas aprobadas; 97/97 métodos y 259/259 líneas cubiertos al 100 %. No hay ramas evaluables en este reporte. No hubo fallos, errores ni omisiones. Estas evidencias corresponden a esa revisión y no implican que se haya ejecutado una compilación nueva al editar este README.
+Jenkins **CompilarClienteJava21 #11**, ejecutado el **21 de noviembre de 2026** sobre el commit `5857d67`: **SUCCESS**. 37 pruebas aprobadas; 99/99 métodos, 267/267 líneas y 2/2 ramas cubiertos al 100 %. No hubo fallos, errores ni omisiones. Semgrep reportó 0 hallazgos, con un aviso de análisis parcial en `mvnw`. Consulta los [reportes de esta ejecución](evidencias/2026-11-29/ORIGEN.txt). Estas evidencias corresponden a esa revisión y no implican que se haya ejecutado una compilación nueva al editar este README.
 
 Las pruebas comprueban rutas, vistas, formularios, contratos JSON, peticiones a la API y arranque real de Spring. Las llamadas HTTP se verifican con MockRestServiceServer y RestTemplate.
 
@@ -49,7 +49,7 @@ Consulta el [detalle de cobertura](docs/cobertura-100.md).
 
 Configura las herramientas `JDK21` con ruta `/opt/java/openjdk` y `Maven3` con versión 3.9.11. Crea el trabajo **CompilarClienteJava21**, selecciona **Pipeline script** y pega el [Jenkinsfile](Jenkinsfile) completo. Activa **Use Groovy Sandbox**. El pipeline descarga `main`, muestra el POM y las versiones y ejecuta `clean verify` con `steps { dir('.') { sh ... } }`.
 
-El trabajo publica JUnit y Coverage y ejecuta SonarQube con la clave `Ejercicio5Cliente`. Requiere JUnit, Coverage y SonarQube Scanner for Jenkins. Configura la instalación `SonarServer` y su token en Jenkins Credentials.
+El trabajo publica JUnit y Coverage, ejecuta SonarQube con la clave `Ejercicio5Cliente` y escanea con [Semgrep](docs/semgrep.md), cuyo reporte archiva en `reportes/semgrep.json`. Requiere JUnit, Coverage, SonarQube Scanner for Jenkins y Semgrep 1.181.0 instalado en el agente. Configura la instalación `SonarServer` y su token en Jenkins Credentials.
 
 Un cambio del Jenkinsfile en GitHub no reemplaza automáticamente el texto de un trabajo configurado con Pipeline script. Para incorporar cambios del script, cópialo de nuevo a Jenkins.
 
@@ -66,6 +66,18 @@ El POM utiliza Java 21 y declara explícitamente Sonar Maven Plugin **5.5.0.6356
 
 
 ## Evidencias de pruebas y análisis
+
+### Ejecución #11 (21 de noviembre de 2026)
+
+| Evidencia | Archivo |
+| --- | --- |
+| Pruebas: 37 aprobadas | [Resumen por suite](evidencias/2026-11-29/pruebas.json) y [JUnit XML](evidencias/2026-11-29/junit-build11.xml) |
+| Cobertura JaCoCo | [XML](evidencias/2026-11-29/jacoco/jacoco.xml) y [HTML](evidencias/2026-11-29/jacoco/index.html) |
+| Semgrep | [Reporte JSON](evidencias/2026-11-29/semgrep-build11.json) |
+| Consola de Jenkins | [Salida de la ejecución](evidencias/2026-11-29/consola-build11.txt) |
+| Procedencia | [ORIGEN.txt](evidencias/2026-11-29/ORIGEN.txt) |
+
+Lo que sigue es el **historial de la ejecución #7**, anterior a la actual.
 
 La captura compartida el **6 de noviembre de 2026** muestra el resultado conservado de **CompilarClienteJava21 #7**: **100 %**, con 97/97 métodos y 259/259 líneas. Los archivos adjuntos corresponden a la ejecución del **28 de octubre**, no a una compilación nueva.
 
