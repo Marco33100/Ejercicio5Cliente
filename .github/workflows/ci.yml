@@ -47,7 +47,7 @@ jobs:
 
       - name: Semgrep (SAST)
         run: |
-          pip install --quiet semgrep==1.181.0
+          pip install --quiet --only-binary :all: semgrep==1.181.0
           mkdir -p reportes
           semgrep scan --config=auto --json --output=reportes/semgrep.json --exclude='target' --exclude='evidencias' --exclude='*.min.js' --exclude='*.min.css' --exclude='bootstrap*' .
 
