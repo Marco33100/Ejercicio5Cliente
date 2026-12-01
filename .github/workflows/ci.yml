@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # SonarCloud necesita el historial completo (autoría)
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Compilar, probar y medir cobertura (JaCoCo)
+        run: mvn --batch-mode --no-transfer-progress clean verify
+
+      - name: Publicar resultados de pruebas y cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pruebas-y-cobertura
+          path: |
+            target/surefire-reports/*.xml
+            target/site/jacoco/
+
+      - name: SonarCloud
+        if: env.SONAR_TOKEN != ''
+        run: >
+          mvn --batch-mode --no-transfer-progress
+          org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar
+          -Dsonar.host.url=https://sonarcloud.io
+          -Dsonar.organization=${{ vars.SONAR_ORGANIZATION || 'marco33100' }}
+          -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY || 'Marco33100_Ejercicio5Cliente' }}
+          -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
+          -Dsonar.exclusions=target/**,**/target/**
+
+      - name: Semgrep (SAST)
+        run: |
+          pip install --quiet semgrep==1.181.0
+          mkdir -p reportes
+          semgrep scan --config=auto --json --output=reportes/semgrep.json --exclude='target' --exclude='evidencias' --exclude='*.min.js' --exclude='*.min.css' --exclude='bootstrap*' .
+
+      - name: Publicar reporte de Semgrep
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semgrep
+          path: reportes/semgrep.json
