@@ -33,7 +33,7 @@ El cliente corre en una VM EC2 (Ubuntu 24.04, `us-east-2`) junto con la API, MyS
 - El puerto 8080 del contenedor se publica como el **puerto 80** de la VM: es el único servicio de la aplicación expuesto a Internet.
 - `MANAGEMENT_SERVER_PORT=9091` publica las métricas de Actuator solo en la red interna, para Prometheus.
 
-Para desplegar una nueva versión: haz merge a `main` y ejecuta `.\iac.ps1 deploy` en Ejercicio5Infra. Jenkins no despliega a AWS; solo hace la integración continua de este repositorio.
+Para desplegar una nueva versión: haz merge a `main` y ejecuta `.\iac.ps1 deploy` en Ejercicio5Infra. El CI (GitHub Actions) no despliega a AWS; solo hace la integración continua de este repositorio.
 
 ## Pruebas y cobertura
 
@@ -45,9 +45,15 @@ Las pruebas comprueban rutas, vistas, formularios, contratos JSON, peticiones a 
 
 Consulta el [detalle de cobertura](docs/cobertura-100.md).
 
-## Jenkins
+## Integración continua en GitHub Actions
 
-Configura las herramientas `JDK21` con ruta `/opt/java/openjdk` y `Maven3` con versión 3.9.11. Crea el trabajo **CompilarClienteJava21**, selecciona **Pipeline script** y pega el [Jenkinsfile](Jenkinsfile) completo. Activa **Use Groovy Sandbox**. El pipeline descarga `main`, muestra el POM y las versiones y ejecuta `clean verify` con `steps { dir('.') { sh ... } }`.
+El flujo [.github/workflows/ci.yml](.github/workflows/ci.yml) se ejecuta en la nube de GitHub en cada push a `main`, en cada Pull Request y a demanda (*Run workflow*). Con Java 21 (Temurin), compila y prueba con `mvn clean verify` (Surefire y JaCoCo), analiza con **SonarQube Cloud** (organización `marco33100`, proyecto `Marco33100_Ejercicio5Cliente`, token en el secreto `SONAR_TOKEN`) y escanea con Semgrep 1.181.0. Publica como artefactos los resultados de pruebas, la cobertura y `reportes/semgrep.json`. Las acciones están fijadas a un commit SHA.
+
+Resultado del 1 de diciembre de 2026: flujo en **success**, 37 pruebas, SonarQube Cloud con Quality Gate **Passed**, 0 issues abiertos, 100 % de cobertura y 0.0 % de duplicación. El CI no despliega a AWS.
+
+## Jenkins (histórico, unidades I y II)
+
+Jenkins se usó como CI local antes de pasar a GitHub Actions y se conserva como evidencia histórica. Configura las herramientas `JDK21` con ruta `/opt/java/openjdk` y `Maven3` con versión 3.9.11. Crea el trabajo **CompilarClienteJava21**, selecciona **Pipeline script** y pega el [Jenkinsfile](Jenkinsfile) completo. Activa **Use Groovy Sandbox**. El pipeline descarga `main`, muestra el POM y las versiones y ejecuta `clean verify` con `steps { dir('.') { sh ... } }`.
 
 El trabajo publica JUnit y Coverage, ejecuta SonarQube con la clave `Ejercicio5Cliente` y escanea con [Semgrep](docs/semgrep.md), cuyo reporte archiva en `reportes/semgrep.json`. Requiere JUnit, Coverage, SonarQube Scanner for Jenkins y Semgrep 1.181.0 instalado en el agente. Configura la instalación `SonarServer` y su token en Jenkins Credentials.
 
