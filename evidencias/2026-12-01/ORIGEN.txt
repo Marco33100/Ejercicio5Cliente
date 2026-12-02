@@ -1,0 +1,2 @@
+semgrep-actions.json: artefacto "semgrep" del flujo de GitHub Actions del cliente (01/12/2026, acciones ya fijadas a SHA).
+results: [] (0 hallazgos). Avisos de analisis parcial solo en mvnw y en la sintaxis ${{ }} de ci.yml.
